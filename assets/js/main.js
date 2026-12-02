@@ -124,6 +124,9 @@ function render(){
       + '<figure class="portrait rv" data-d="1" style="margin:0">'
         + '<div class="fr"><img src="' + esc(PROFILE.foto) + '" alt="' + esc(PROFILE.nome) + '"></div>'
         + '<figcaption><span>' + esc(t.hero_meta_local) + '</span><span>' + esc(t.hero_meta_idade) + '</span></figcaption>'
+        + (t.hero_quote ? '<div class="quote">“' + esc(t.hero_quote) + '”'
+            + (t.hero_quote_autor ? '<br><span style="color:var(--ink-3)">' + esc(t.hero_quote_autor) + '</span>' : '')
+            + '</div>' : '')
       + '</figure>'
     + '</div>'
     + '<div class="shell"><div class="cue"><i></i> ' + esc(t.rolar) + '</div></div>'
@@ -262,7 +265,8 @@ function render(){
           + '<div class="pcard__t">' + esc(c.t) + '</div><p>' + esc(c.d) + '</p></div>';
       }).join("")
     + '</div>'
-    + '<div class="rv" style="margin-top:30px"><a class="btn" href="' + PROFILE.repo
+    + '<p class="rv" style="margin-top:30px;max-width:66ch;color:var(--ink-2)">' + esc(t.codigo_nota) + '</p>'
+    + '<div class="rv" style="margin-top:22px"><a class="btn" href="' + PROFILE.repo
       + '" target="_blank" rel="noopener">' + esc(t.codigo_cta) + '</a></div>'
   + '</div></section>');
 

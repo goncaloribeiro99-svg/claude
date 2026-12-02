@@ -49,7 +49,8 @@ const STATS = [
   { valor: 1,     sufixo: "",  chave: "stat_operacao" },
   { valor: 25000, sufixo: "+", chave: "stat_views" },
   { valor: 3,     sufixo: "",  chave: "stat_idiomas" },
-  { valor: 2023,  sufixo: "",  chave: "stat_fibrion", raw: true }
+  { valor: 2023,  sufixo: "",  chave: "stat_fibrion", raw: true },
+  { valor: 2013,  sufixo: "",  chave: "stat_omd", raw: true }
 ];
 
 /* ---------- Percurso profissional ----------
@@ -67,6 +68,21 @@ const PERCURSO = [
       pt: "Estruturei a operação de marketing de raiz, numa empresa que começou do zero. Responsável por Marketing, Recursos Humanos e Eventos: publicidade online, planeamento, produção de feiras e supervisão de stands.",
       en: "I built the marketing operation from the ground up at a company starting from zero. Responsible for Marketing, HR and Events: online advertising, planning, trade show production and booth supervision.",
       es: "Estructuré la operación de marketing desde cero, en una empresa que empezaba de cero. Responsable de Marketing, Recursos Humanos y Eventos: publicidad online, planificación, producción de ferias y supervisión de stands."
+    }
+  },
+  {
+    empresa: "Congresso da OMD",
+    periodo: { pt: "2013 a ", en: "2013 to ", es: "2013 a " },
+    periodoFim: { pt: "presente", en: "present", es: "presente" },
+    local: { pt: "Portugal", en: "Portugal", es: "Portugal" },
+    destaque: true,
+    cargo: { pt: "Stands de grande dimensão, operação e design",
+             en: "Large-scale stands, operations and design",
+             es: "Stands de gran formato, operación y diseño" },
+    desc: {
+      pt: "Trabalho em stands de grande dimensão no congresso da OMD desde 2013. Desde 2023 apoio também a operação e o design das empresas expositoras, dos materiais visuais à logística no local.",
+      en: "I have worked on large-scale stands at the OMD congress since 2013. Since 2023 I have also supported the operations and design of the exhibiting companies, from visual materials to on-site logistics.",
+      es: "Trabajo en stands de gran formato en el congreso de la OMD desde 2013. Desde 2023 apoyo también la operación y el diseño de las empresas expositoras, de los materiales visuales a la logística in situ."
     }
   },
   {
@@ -129,20 +145,20 @@ const PROVA = [
 /* ---------- Ferramentas, agrupadas como a função as pede ---------- */
 const FERRAMENTAS = {
   pt: [
-    { g: "Conteúdo e design", i: ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Produção e edição de vídeo", "Copywriting"] },
-    { g: "Canais e campanhas", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Gestão de redes sociais", "SEO"] },
+    { g: "Conteúdo e design", i: ["Canva", "Adobe Premiere Pro", "Adobe Photoshop", "Adobe Illustrator", "Copywriting"] },
+    { g: "Canais e campanhas", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Shopify", "Gestão de redes sociais", "SEO"] },
     { g: "Dados e planeamento", i: ["Google Analytics", "Microsoft Excel", "Microsoft 365", "Plano anual de marketing", "Relatórios de campanha"] },
     { g: "Operação", i: ["Eventos corporativos e feiras", "Employer branding", "Recrutamento", "Agentes de IA (Claude)", "HTML, CSS e JavaScript"] }
   ],
   en: [
-    { g: "Content and design", i: ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Video production and editing", "Copywriting"] },
-    { g: "Channels and campaigns", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Social media management", "SEO"] },
+    { g: "Content and design", i: ["Canva", "Adobe Premiere Pro", "Adobe Photoshop", "Adobe Illustrator", "Copywriting"] },
+    { g: "Channels and campaigns", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Shopify", "Social media management", "SEO"] },
     { g: "Data and planning", i: ["Google Analytics", "Microsoft Excel", "Microsoft 365", "Annual marketing plan", "Campaign reporting"] },
     { g: "Operations", i: ["Corporate events and trade shows", "Employer branding", "Recruitment", "AI agents (Claude)", "HTML, CSS and JavaScript"] }
   ],
   es: [
-    { g: "Contenido y diseño", i: ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Producción y edición de vídeo", "Copywriting"] },
-    { g: "Canales y campañas", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Gestión de redes sociales", "SEO"] },
+    { g: "Contenido y diseño", i: ["Canva", "Adobe Premiere Pro", "Adobe Photoshop", "Adobe Illustrator", "Copywriting"] },
+    { g: "Canales y campañas", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Shopify", "Gestión de redes sociales", "SEO"] },
     { g: "Datos y planificación", i: ["Google Analytics", "Microsoft Excel", "Microsoft 365", "Plan anual de marketing", "Informes de campaña"] },
     { g: "Operación", i: ["Eventos corporativos y ferias", "Employer branding", "Reclutamiento", "Agentes de IA (Claude)", "HTML, CSS y JavaScript"] }
   ]
@@ -151,45 +167,45 @@ const FERRAMENTAS = {
 /* ---------- Parte 04: a Fibrion em destaque ---------- */
 const FIBRION = {
   pt: {
-    titulo: "Marketing construído de raiz, numa empresa que começou do zero",
+    titulo: "A operação de marketing de um distribuidor, construída de raiz",
     paras: [
-      "Entrei na Fibrion Health Solutions quando não existia função de marketing. Não havia plano, nem linha de comunicação, nem presença digital. Havia um produto e um mercado para abrir.",
-      "Construí o plano anual e passei a executá-lo: identidade de comunicação, conteúdo para públicos diferentes, publicidade online, gestão dos canais e leitura dos resultados para corrigir o que não estava a funcionar.",
-      "A responsabilidade foi além do marketing. Acumulei Recursos Humanos e Eventos, o que significou recrutar, planear e produzir a presença da empresa em feiras do setor, e supervisionar os stands no local."
+      "A Fibrion Health Solutions distribui marcas de medicina estética e de medicina dentária em Portugal. Entrei quando não existia função de marketing: não havia estratégia, nem linha de comunicação, nem presença digital.",
+      "Construí tudo. A estratégia e o calendário editorial, o design system e as normas de marca, as campanhas, as redes sociais, a loja online e o blogue, para várias marcas parceiras ao mesmo tempo.",
+      "Acumulo também os Recursos Humanos, o que significa comunicação interna, acolhimento de novos colaboradores e a forma como a equipa vive a empresa. É aí que o employer branding começa, antes de ser uma campanha."
     ],
     marcos: [
-      { t: "Plano anual", d: "Definido, executado e revisto com base em resultados" },
-      { t: "Feiras do setor", d: "Produção do stand e supervisão no local, com marcas parceiras internacionais" },
-      { t: "Canais digitais", d: "Criados de raiz e mantidos com consistência visual e editorial" },
-      { t: "Recursos Humanos", d: "Recrutamento e iniciativas de envolvimento da equipa" }
+      { t: "Estratégia e calendário", d: "Definidos de raiz e executados para várias marcas parceiras" },
+      { t: "Design system", d: "Identidade e normas de marca, aplicadas de forma consistente em todos os canais" },
+      { t: "Loja online e blogue", d: "Canais próprios criados e mantidos, do conteúdo à conversão" },
+      { t: "Recursos Humanos", d: "Comunicação interna, acolhimento e employer branding a partir de dentro" }
     ]
   },
   en: {
-    titulo: "Marketing built from the ground up, at a company starting from zero",
+    titulo: "A distributor's marketing operation, built from the ground up",
     paras: [
-      "I joined Fibrion Health Solutions when there was no marketing function. No plan, no communication line, no digital presence. There was a product and a market to open.",
-      "I built the annual plan and then ran it: communication identity, content for different audiences, online advertising, channel management, and reading the results to correct what was not working.",
-      "The responsibility went beyond marketing. I also took on HR and Events, which meant recruiting, planning and producing the company's presence at industry trade shows, and supervising the stands on site."
+      "Fibrion Health Solutions distributes aesthetic medicine and dental brands in Portugal. I joined when there was no marketing function: no strategy, no communication line, no digital presence.",
+      "I built all of it. The strategy and the editorial calendar, the design system and brand guidelines, the campaigns, the social channels, the online store and the blog, across several partner brands at once.",
+      "I also lead Human Resources, which means internal communication, onboarding and the way the team experiences the company. That is where employer branding starts, long before it becomes a campaign."
     ],
     marcos: [
-      { t: "Annual plan", d: "Defined, executed and revised against results" },
-      { t: "Industry trade shows", d: "Stand production and on-site supervision, alongside international partner brands" },
-      { t: "Digital channels", d: "Built from zero and kept visually and editorially consistent" },
-      { t: "Human Resources", d: "Recruitment and team engagement initiatives" }
+      { t: "Strategy and calendar", d: "Defined from scratch and run across several partner brands" },
+      { t: "Design system", d: "Identity and brand guidelines, applied consistently across every channel" },
+      { t: "Online store and blog", d: "Owned channels created and maintained, from content to conversion" },
+      { t: "Human Resources", d: "Internal communication, onboarding and employer branding from the inside" }
     ]
   },
   es: {
-    titulo: "Marketing construido desde la raíz, en una empresa que empezaba de cero",
+    titulo: "La operación de marketing de un distribuidor, construida desde la raíz",
     paras: [
-      "Entré en Fibrion Health Solutions cuando no existía función de marketing. No había plan, ni línea de comunicación, ni presencia digital. Había un producto y un mercado por abrir.",
-      "Construí el plan anual y pasé a ejecutarlo: identidad de comunicación, contenido para públicos distintos, publicidad online, gestión de los canales y lectura de resultados para corregir lo que no funcionaba.",
-      "La responsabilidad fue más allá del marketing. Asumí también Recursos Humanos y Eventos, lo que supuso reclutar, planificar y producir la presencia de la empresa en ferias del sector, y supervisar los stands in situ."
+      "Fibrion Health Solutions distribuye marcas de medicina estética y odontología en Portugal. Entré cuando no existía función de marketing: no había estrategia, ni línea de comunicación, ni presencia digital.",
+      "Lo construí todo. La estrategia y el calendario editorial, el design system y las normas de marca, las campañas, las redes sociales, la tienda online y el blog, para varias marcas socias a la vez.",
+      "Asumo también los Recursos Humanos, lo que significa comunicación interna, acogida de nuevos empleados y la forma en que el equipo vive la empresa. Ahí empieza el employer branding, antes de ser una campaña."
     ],
     marcos: [
-      { t: "Plan anual", d: "Definido, ejecutado y revisado según resultados" },
-      { t: "Ferias del sector", d: "Producción del stand y supervisión in situ, junto a marcas socias internacionales" },
-      { t: "Canales digitales", d: "Creados desde cero y mantenidos con consistencia visual y editorial" },
-      { t: "Recursos Humanos", d: "Reclutamiento e iniciativas de implicación del equipo" }
+      { t: "Estrategia y calendario", d: "Definidos desde cero y ejecutados para varias marcas socias" },
+      { t: "Design system", d: "Identidad y normas de marca, aplicadas de forma consistente en todos los canales" },
+      { t: "Tienda online y blog", d: "Canales propios creados y mantenidos, del contenido a la conversión" },
+      { t: "Recursos Humanos", d: "Comunicación interna, acogida y employer branding desde dentro" }
     ]
   }
 };
@@ -197,73 +213,64 @@ const FIBRION = {
 /* ---------- Parte 08: como este site foi feito ---------- */
 const CODIGO = {
   pt: [
-    { t: "Dirigido por mim", d: "Construído com o Claude, decisão a decisão: estrutura, conteúdo, identidade e cada correção." },
-    { t: "Sem framework", d: "HTML, CSS e JavaScript. Nenhuma dependência de runtime." },
-    { t: "Fundo em WebGL", d: "Um fragment shader traça a geometria do logótipo por raio, com iluminação e movimento ligados ao scroll." },
-    { t: "Três idiomas", d: "Troca sem recarregar, com todas as chaves verificadas nas três línguas." },
-    { t: "Dois temas", d: "Claro e escuro em tokens, a seguir a preferência do sistema, com contraste verificado." },
-    { t: "Acessibilidade", d: "Respeita prefers-reduced-motion, com foco visível e aria-labels traduzidas." },
-    { t: "Publicação contínua", d: "GitHub Actions publica a cada push. Sem passos manuais." }
+    { t: "Gerador de conteúdo", d: "Plataforma que produz conteúdo de forma automatizada a partir de uma linha editorial definida." },
+    { t: "Prospeção no LinkedIn", d: "Aplicação com IA para encontrar e contactar perfis, construída para o meu próprio processo." },
+    { t: "CRM e painéis de KPI", d: "Um CRM completo e dashboards em Excel, que uso para acompanhar campanhas e resultados." },
+    { t: "Este site", d: "Portefólio de uma só página em HTML, CSS e JavaScript, feito na identidade da Mozantech." }
   ],
   en: [
-    { t: "Directed by me", d: "Built with Claude, decision by decision: structure, content, identity and every fix." },
-    { t: "No framework", d: "HTML, CSS and JavaScript. No runtime dependencies." },
-    { t: "WebGL background", d: "A fragment shader ray-traces the logo geometry, with lighting and motion driven by scroll." },
-    { t: "Three languages", d: "Switches without a reload, with every key verified across all three." },
-    { t: "Two themes", d: "Light and dark as tokens, following the system preference, contrast checked." },
-    { t: "Accessibility", d: "Honours prefers-reduced-motion, with visible focus and translated aria-labels." },
-    { t: "Continuous deployment", d: "GitHub Actions publishes on every push. No manual steps." }
+    { t: "Content generator", d: "A platform that produces content automatically from a defined editorial line." },
+    { t: "LinkedIn outreach", d: "An AI-powered app to find and contact profiles, built for my own process." },
+    { t: "CRM and KPI dashboards", d: "A full CRM and dashboards in Excel, which I use to track campaigns and results." },
+    { t: "This site", d: "A one-page portfolio in HTML, CSS and JavaScript, made in Mozantech's identity." }
   ],
   es: [
-    { t: "Dirigido por mí", d: "Construida con Claude, decisión a decisión: estructura, contenido, identidad y cada corrección." },
-    { t: "Sin framework", d: "HTML, CSS y JavaScript. Ninguna dependencia de runtime." },
-    { t: "Fondo en WebGL", d: "Un fragment shader traza la geometría del logotipo por rayo, con iluminación y movimiento ligados al scroll." },
-    { t: "Tres idiomas", d: "Cambia sin recargar, con todas las claves verificadas en los tres." },
-    { t: "Dos temas", d: "Claro y oscuro en tokens, siguiendo la preferencia del sistema, con contraste verificado." },
-    { t: "Accesibilidad", d: "Respeta prefers-reduced-motion, con foco visible y aria-labels traducidas." },
-    { t: "Publicación continua", d: "GitHub Actions publica en cada push. Sin pasos manuales." }
+    { t: "Generador de contenido", d: "Plataforma que produce contenido de forma automatizada a partir de una línea editorial definida." },
+    { t: "Prospección en LinkedIn", d: "Aplicación con IA para encontrar y contactar perfiles, construida para mi propio proceso." },
+    { t: "CRM y paneles de KPI", d: "Un CRM completo y dashboards en Excel, que uso para seguir campañas y resultados." },
+    { t: "Esta web", d: "Portafolio de una sola página en HTML, CSS y JavaScript, hecho en la identidad de Mozantech." }
   ]
 };
 
 /* ---------- Parte 02: o argumento ---------- */
 const ARGUMENTO = {
   pt: {
-    titulo: "Marketing B2B num setor técnico, construído a partir do zero",
+    titulo: "Marketing que se vê, do plano anual ao chão da feira",
     paras: [
-      "Há três anos que lidero a função de marketing na Fibrion Health Solutions. Entrei quando ela não existia: construí o plano anual, a linha de comunicação, os canais digitais, as campanhas e a presença em feiras, e acumulei Recursos Humanos e Eventos.",
-      "Saúde é um setor regulado, com um comprador exigente e um ciclo de decisão longo. Aprendi a explicar valor técnico a quem decide por critérios técnicos, que é a mesma exigência de quem comunica para banca, seguros, indústria ou telecomunicações.",
-      "Sou do Porto e trabalho em português, inglês e espanhol. Leio e escrevo código o suficiente para falar com uma equipa de desenvolvimento sem intermediários, e este site é a prova: construí-o com o Claude, na identidade da Mozantech."
+      "Há três anos que lidero o marketing na Fibrion, um distribuidor de marcas de medicina estética e dentária. Entrei quando a função não existia e construí tudo: estratégia, calendário editorial, design system, campanhas, loja online e blogue. Acumulo também os Recursos Humanos.",
+      "Trabalho em stands do congresso da OMD desde 2013 e, desde 2023, apoio a operação e o design das empresas expositoras. Sei o que é transformar um plano numa experiência de que as pessoas se lembram, e manter a marca coerente da primeira publicação ao último aperto de mão.",
+      "Não sou programador, mas uso agentes de IA para construir coisas que funcionam: um gerador de conteúdo, uma aplicação de prospeção no LinkedIn, um CRM e painéis de KPI. Este site é outra delas. Dá para falar a língua de uma software house e usar dados para melhorar cada iniciativa."
     ],
     bullets: [
       "Plano anual de marketing, da definição à execução e à leitura de resultados",
-      "Conteúdo e campanhas para públicos técnicos, internos e externos",
-      "Eventos corporativos e feiras, da produção à supervisão no local"
+      "Eventos corporativos e feiras, do material visual à logística no local",
+      "Employer branding a partir de dentro, porque também faço os Recursos Humanos"
     ]
   },
   en: {
-    titulo: "B2B marketing in a technical sector, built from the ground up",
+    titulo: "Marketing you can see, from the annual plan to the exhibition floor",
     paras: [
-      "For three years I have led the marketing function at Fibrion Health Solutions. I joined when it did not exist: I built the annual plan, the communication line, the digital channels, the campaigns and the trade show presence, and also took on HR and Events.",
-      "Health is a regulated sector, with a demanding buyer and a long decision cycle. I learned to explain technical value to people who decide on technical grounds, which is the same demand faced by anyone communicating for banking, insurance, manufacturing or telecommunications.",
-      "I am from Porto and I work in Portuguese, English and Spanish. I read and write enough code to talk to a development team without an interpreter, and this site is the proof: I built it with Claude, in Mozantech's identity."
+      "For three years I have led marketing at Fibrion, a distributor of aesthetic medicine and dental brands. I joined when the function did not exist and built all of it: strategy, editorial calendar, design system, campaigns, online store and blog. I also lead Human Resources.",
+      "I have worked on stands at the OMD congress since 2013 and, since 2023, I support the operations and design of the exhibiting companies. I know what it takes to turn a plan into an experience people remember, and to keep a brand consistent from the first post to the last handshake.",
+      "I am not a programmer, but I use AI agents to build things that work: a content generator, a LinkedIn outreach app, a CRM and KPI dashboards. This site is another one. It means I can speak the language of a software house and use data to improve every initiative."
     ],
     bullets: [
       "An annual marketing plan, from definition through execution to reading the results",
-      "Content and campaigns for technical audiences, internal and external",
-      "Corporate events and trade shows, from production to on-site supervision"
+      "Corporate events and trade shows, from visual materials to on-site logistics",
+      "Employer branding from the inside, because I also run Human Resources"
     ]
   },
   es: {
-    titulo: "Marketing B2B en un sector técnico, construido desde cero",
+    titulo: "Marketing que se ve, del plan anual al suelo de la feria",
     paras: [
-      "Desde hace tres años lidero la función de marketing en Fibrion Health Solutions. Entré cuando no existía: construí el plan anual, la línea de comunicación, los canales digitales, las campañas y la presencia en ferias, y asumí además Recursos Humanos y Eventos.",
-      "La salud es un sector regulado, con un comprador exigente y un ciclo de decisión largo. Aprendí a explicar valor técnico a quien decide por criterios técnicos, que es la misma exigencia de quien comunica para banca, seguros, industria o telecomunicaciones.",
-      "Soy de Oporto y trabajo en portugués, inglés y español. Leo y escribo código suficiente para hablar con un equipo de desarrollo sin intermediarios, y esta web es la prueba: la construí con Claude, en la identidad de Mozantech."
+      "Desde hace tres años lidero el marketing en Fibrion, un distribuidor de marcas de medicina estética y odontología. Entré cuando la función no existía y lo construí todo: estrategia, calendario editorial, design system, campañas, tienda online y blog. Asumo también los Recursos Humanos.",
+      "Trabajo en stands del congreso de la OMD desde 2013 y, desde 2023, apoyo la operación y el diseño de las empresas expositoras. Sé lo que cuesta convertir un plan en una experiencia que la gente recuerda, y mantener la marca coherente desde la primera publicación hasta el último apretón de manos.",
+      "No soy programador, pero uso agentes de IA para construir cosas que funcionan: un generador de contenido, una aplicación de prospección en LinkedIn, un CRM y paneles de KPI. Esta web es otra de ellas. Permite hablar el idioma de una software house y usar datos para mejorar cada iniciativa."
     ],
     bullets: [
       "Plan anual de marketing, de la definición a la ejecución y a la lectura de resultados",
-      "Contenido y campañas para públicos técnicos, internos y externos",
-      "Eventos corporativos y ferias, de la producción a la supervisión in situ"
+      "Eventos corporativos y ferias, del material visual a la logística in situ",
+      "Employer branding desde dentro, porque también llevo los Recursos Humanos"
     ]
   }
 };
