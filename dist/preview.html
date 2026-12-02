@@ -512,7 +512,7 @@ main,.top,.rail{position:relative;z-index:1}
 
 const PROFILE = {
   nome: "Gonçalo Ribeiro",
-  idade: 26,
+  nascimento: "1999-11-13",
   cidade: "Porto, Portugal",
   email: "goncaloribeiro99@gmail.com",
   telefone: "+351 925 710 394",
@@ -881,7 +881,7 @@ const I18N = {
       "hero_role": "Marketing Manager e criador de conteúdo. Construí a operação de marketing de uma empresa B2B a partir do zero, no Porto.",
       "hero_meta_local": "Porto, Portugal",
       "hero_meta_desloc": "Disponível para trabalho presencial e híbrido",
-      "hero_meta_idade": "26 anos",
+      "hero_meta_idade": "{n} anos",
       "hero_cta_falar": "Falar comigo",
       "hero_cta_linkedin": "LinkedIn",
       "hero_cta_pdf": "Guardar em PDF",
@@ -959,7 +959,7 @@ const I18N = {
       "hero_role": "Marketing Manager and content creator. I built the marketing operation of a B2B company from zero, in Porto.",
       "hero_meta_local": "Porto, Portugal",
       "hero_meta_desloc": "Available for on-site and hybrid work",
-      "hero_meta_idade": "26 years old",
+      "hero_meta_idade": "{n} years old",
       "hero_cta_falar": "Get in touch",
       "hero_cta_linkedin": "LinkedIn",
       "hero_cta_pdf": "Save as PDF",
@@ -1037,7 +1037,7 @@ const I18N = {
       "hero_role": "Marketing Manager y creador de contenido. Construí la operación de marketing de una empresa B2B desde cero, en Oporto.",
       "hero_meta_local": "Oporto, Portugal",
       "hero_meta_desloc": "Disponible para trabajo presencial e híbrido",
-      "hero_meta_idade": "26 años",
+      "hero_meta_idade": "{n} años",
       "hero_cta_falar": "Hablemos",
       "hero_cta_linkedin": "LinkedIn",
       "hero_cta_pdf": "Guardar en PDF",
@@ -1438,6 +1438,21 @@ function foto(src, alt, phHtml){
   return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" data-ph="' + esc(phHtml) + '">';
 }
 
+/* A idade sai da data de nascimento, nao de um numero escrito no data.js.
+   Assim nunca fica desatualizada, e o texto traduzido guarda o lugar com {n}. */
+function idadeAgora(){
+  var n = new Date(PROFILE.nascimento + "T00:00:00");
+  var h = new Date();
+  var a = h.getFullYear() - n.getFullYear();
+  var m = h.getMonth() - n.getMonth();
+  if(m < 0 || (m === 0 && h.getDate() < n.getDate())) a--;
+  return a;
+}
+
+function idadeEscrita(modelo){
+  return String(modelo).replace("{n}", idadeAgora());
+}
+
 function ligarFallbackImagens(){
   $$("img[data-ph]").forEach(function(img){
     var falhou = function(){
@@ -1517,7 +1532,7 @@ function render(){
       + '</div>'
       + '<figure class="portrait rv" data-d="1" style="margin:0">'
         + '<div class="fr"><img src="' + esc(PROFILE.foto) + '" alt="' + esc(PROFILE.nome) + '"></div>'
-        + '<figcaption><span>' + esc(t.hero_meta_local) + '</span><span>' + esc(t.hero_meta_idade) + '</span></figcaption>'
+        + '<figcaption><span>' + esc(t.hero_meta_local) + '</span><span>' + esc(idadeEscrita(t.hero_meta_idade)) + '</span></figcaption>'
         + (t.hero_quote ? '<div class="quote">“' + esc(t.hero_quote) + '”'
             + (t.hero_quote_autor ? '<br><span style="color:var(--ink-3)">' + esc(t.hero_quote_autor) + '</span>' : '')
             + '</div>' : '')

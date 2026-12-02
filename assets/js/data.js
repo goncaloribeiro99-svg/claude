@@ -5,7 +5,7 @@
 
 const PROFILE = {
   nome: "Gonçalo Ribeiro",
-  idade: 26,
+  nascimento: "1999-11-13",
   cidade: "Porto, Portugal",
   email: "goncaloribeiro99@gmail.com",
   telefone: "+351 925 710 394",

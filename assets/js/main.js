@@ -44,6 +44,21 @@ function foto(src, alt, phHtml){
   return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" data-ph="' + esc(phHtml) + '">';
 }
 
+/* A idade sai da data de nascimento, nao de um numero escrito no data.js.
+   Assim nunca fica desatualizada, e o texto traduzido guarda o lugar com {n}. */
+function idadeAgora(){
+  var n = new Date(PROFILE.nascimento + "T00:00:00");
+  var h = new Date();
+  var a = h.getFullYear() - n.getFullYear();
+  var m = h.getMonth() - n.getMonth();
+  if(m < 0 || (m === 0 && h.getDate() < n.getDate())) a--;
+  return a;
+}
+
+function idadeEscrita(modelo){
+  return String(modelo).replace("{n}", idadeAgora());
+}
+
 function ligarFallbackImagens(){
   $$("img[data-ph]").forEach(function(img){
     var falhou = function(){
@@ -123,7 +138,7 @@ function render(){
       + '</div>'
       + '<figure class="portrait rv" data-d="1" style="margin:0">'
         + '<div class="fr"><img src="' + esc(PROFILE.foto) + '" alt="' + esc(PROFILE.nome) + '"></div>'
-        + '<figcaption><span>' + esc(t.hero_meta_local) + '</span><span>' + esc(t.hero_meta_idade) + '</span></figcaption>'
+        + '<figcaption><span>' + esc(t.hero_meta_local) + '</span><span>' + esc(idadeEscrita(t.hero_meta_idade)) + '</span></figcaption>'
         + (t.hero_quote ? '<div class="quote">“' + esc(t.hero_quote) + '”'
             + (t.hero_quote_autor ? '<br><span style="color:var(--ink-3)">' + esc(t.hero_quote_autor) + '</span>' : '')
             + '</div>' : '')
