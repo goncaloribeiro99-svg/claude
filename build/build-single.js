@@ -81,7 +81,7 @@ const IMGS = {
     body,
     "<script>\n" + data + "\n<\/script>",
     "<script>\n" + R("assets/js/i18n.js") + "\n<\/script>",
-    "<script>\n" + R("assets/js/bola.js") + "\n<\/script>",
+    "<script>\n" + R("assets/js/fundo.js") + "\n<\/script>",
     "<script>\n" + R("assets/js/main.js") + "\n<\/script>",
     picker
   ].join("\n\n");

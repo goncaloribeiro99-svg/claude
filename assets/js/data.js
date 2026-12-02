@@ -16,6 +16,10 @@ const PROFILE = {
   foto: "assets/img/perfil.jpg",
   fotoPadel: "assets/img/padel.jpg",
   fotoCursor: "assets/img/cursor.jpg",
+  // Stand da Fibrion no congresso da OMD. Larga os ficheiros com estes nomes.
+  fotoStand: "assets/img/fibrion-stand.jpg",
+  fotoStand2: "assets/img/fibrion-stand-2.jpg",
+  fotoStand3: "assets/img/fibrion-logo.jpg",
 
   teseTitulo: "Análise dos Motivos de Prática Desportiva e do Nível de Satisfação Intrínseca do Consumidor de Padel Português",
   teseInstituicao: "IPAM, Instituto Português de Administração de Marketing, Porto",
@@ -24,12 +28,13 @@ const PROFILE = {
 
   // Currículo em PDF. No build de ficheiro único viaja embebido.
   cvPdf: "assets/docs/cv-goncalo-ribeiro-en.pdf",
-  cvNome: "Goncalo-Ribeiro-CV.pdf"
+  cvNome: "Goncalo-Ribeiro-CV.pdf",
+  repo: "https://github.com/goncaloribeiro99-svg/claude"
 };
 
 /* ---------- Galeria "Fora do campo": Rockin'1000, Estádio de Leiria ---------- */
 const GALERIA = [
-  { src: "assets/img/rockin-founder.jpg", classe: "g-tall2", chave: "gal_founder" },
+  { src: "assets/img/padel.jpg",          classe: "g-tall2", chave: "gal_padel" },
   { src: "assets/img/rockin-estadio.jpg", classe: "",        chave: "gal_estadio" },
   { src: "assets/img/rockin-noite.jpg",   classe: "",        chave: "gal_noite"   }
   // rockin-palco.jpg está fora: é uma captura de ecrã, tem as riscas e as
@@ -40,11 +45,11 @@ const GALERIA = [
 
 /* ---------- Números da capa (contadores animados) ---------- */
 const STATS = [
-  { valor: 25000, sufixo: "+", chave: "stat_views" },
-  { valor: 13000, sufixo: "",  chave: "stat_padelhome" },
   { valor: 3,     sufixo: "+", chave: "stat_anos" },
+  { valor: 1,     sufixo: "",  chave: "stat_operacao" },
+  { valor: 25000, sufixo: "+", chave: "stat_views" },
   { valor: 3,     sufixo: "",  chave: "stat_idiomas" },
-  { valor: 2020,  sufixo: "",  chave: "stat_padel", raw: true }
+  { valor: 2023,  sufixo: "",  chave: "stat_fibrion", raw: true }
 ];
 
 /* ---------- Percurso profissional ----------
@@ -115,66 +120,147 @@ const PERCURSO = [
 
 /* ---------- Portefólio de projetos ---------- */
 const PROVA = [
-  { kpi: { pt: "25 000+", en: "25,000+", es: "25.000+" }, chave: "prova_1", link: null },
-  { kpi: { pt: "13 000",  en: "13,000",  es: "13.000"  }, chave: "prova_2", link: "https://www.instagram.com/padelhomept/" },
-  { kpi: { pt: "Padel Nuestro", en: "Padel Nuestro", es: "Padel Nuestro" }, chave: "prova_3", link: "https://www.instagram.com/reel/DVZVAviDmRg/" }
+  { kpi: { pt: "Do zero",  en: "From zero", es: "Desde cero" }, chave: "prova_1", link: null },
+  { kpi: { pt: "25 000+",  en: "25,000+",   es: "25.000+"   }, chave: "prova_2", link: "https://www.instagram.com/reel/DVZVAviDmRg/" },
+  { kpi: { pt: "13 000",   en: "13,000",    es: "13.000"    }, chave: "prova_3", link: "https://www.instagram.com/padelhomept/" },
+  { kpi: { pt: "Este site", en: "This site", es: "Esta web" }, chave: "prova_4", link: "https://github.com/goncaloribeiro99-svg/claude" }
 ];
 
-/* ---------- Ferramentas ---------- */
+/* ---------- Ferramentas, agrupadas como a função as pede ---------- */
 const FERRAMENTAS = {
-  pt: ["Meta Ads", "Canva", "Microsoft 365", "AI Agents (Claude)",
-       "SEO e Google", "Produção de vídeo (Adobe)", "Copywriting",
-       "Gestão de eventos e feiras", "Recrutamento e Recursos Humanos",
-       "Go-to-market do zero"],
-  en: ["Meta Ads", "Canva", "Microsoft 365", "AI Agents (Claude)",
-       "SEO and Google", "Video production (Adobe)", "Copywriting",
-       "Event and trade show management", "Recruitment and HR",
-       "Go-to-market from zero"],
-  es: ["Meta Ads", "Canva", "Microsoft 365", "AI Agents (Claude)",
-       "SEO y Google", "Producción de vídeo (Adobe)", "Copywriting",
-       "Gestión de eventos y ferias", "Reclutamiento y Recursos Humanos",
-       "Go-to-market desde cero"]
+  pt: [
+    { g: "Conteúdo e design", i: ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Produção e edição de vídeo", "Copywriting"] },
+    { g: "Canais e campanhas", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Gestão de redes sociais", "SEO"] },
+    { g: "Dados e planeamento", i: ["Google Analytics", "Microsoft Excel", "Microsoft 365", "Plano anual de marketing", "Relatórios de campanha"] },
+    { g: "Operação", i: ["Eventos corporativos e feiras", "Employer branding", "Recrutamento", "Agentes de IA (Claude)", "HTML, CSS e JavaScript"] }
+  ],
+  en: [
+    { g: "Content and design", i: ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Video production and editing", "Copywriting"] },
+    { g: "Channels and campaigns", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Social media management", "SEO"] },
+    { g: "Data and planning", i: ["Google Analytics", "Microsoft Excel", "Microsoft 365", "Annual marketing plan", "Campaign reporting"] },
+    { g: "Operations", i: ["Corporate events and trade shows", "Employer branding", "Recruitment", "AI agents (Claude)", "HTML, CSS and JavaScript"] }
+  ],
+  es: [
+    { g: "Contenido y diseño", i: ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Producción y edición de vídeo", "Copywriting"] },
+    { g: "Canales y campañas", i: ["Meta Business Suite", "Meta Ads", "Mailchimp", "Gestión de redes sociales", "SEO"] },
+    { g: "Datos y planificación", i: ["Google Analytics", "Microsoft Excel", "Microsoft 365", "Plan anual de marketing", "Informes de campaña"] },
+    { g: "Operación", i: ["Eventos corporativos y ferias", "Employer branding", "Reclutamiento", "Agentes de IA (Claude)", "HTML, CSS y JavaScript"] }
+  ]
+};
+
+/* ---------- Parte 04: a Fibrion em destaque ---------- */
+const FIBRION = {
+  pt: {
+    titulo: "Marketing construído de raiz, numa empresa que começou do zero",
+    paras: [
+      "Entrei na Fibrion Health Solutions quando não existia função de marketing. Não havia plano, nem linha de comunicação, nem presença digital. Havia um produto e um mercado para abrir.",
+      "Construí o plano anual e passei a executá-lo: identidade de comunicação, conteúdo para públicos diferentes, publicidade online, gestão dos canais e leitura dos resultados para corrigir o que não estava a funcionar.",
+      "A responsabilidade foi além do marketing. Acumulei Recursos Humanos e Eventos, o que significou recrutar, planear e produzir a presença da empresa em feiras do setor, e supervisionar os stands no local."
+    ],
+    marcos: [
+      { t: "Plano anual", d: "Definido, executado e revisto com base em resultados" },
+      { t: "Feiras do setor", d: "Produção do stand e supervisão no local, com marcas parceiras internacionais" },
+      { t: "Canais digitais", d: "Criados de raiz e mantidos com consistência visual e editorial" },
+      { t: "Recursos Humanos", d: "Recrutamento e iniciativas de envolvimento da equipa" }
+    ]
+  },
+  en: {
+    titulo: "Marketing built from the ground up, at a company starting from zero",
+    paras: [
+      "I joined Fibrion Health Solutions when there was no marketing function. No plan, no communication line, no digital presence. There was a product and a market to open.",
+      "I built the annual plan and then ran it: communication identity, content for different audiences, online advertising, channel management, and reading the results to correct what was not working.",
+      "The responsibility went beyond marketing. I also took on HR and Events, which meant recruiting, planning and producing the company's presence at industry trade shows, and supervising the stands on site."
+    ],
+    marcos: [
+      { t: "Annual plan", d: "Defined, executed and revised against results" },
+      { t: "Industry trade shows", d: "Stand production and on-site supervision, alongside international partner brands" },
+      { t: "Digital channels", d: "Built from zero and kept visually and editorially consistent" },
+      { t: "Human Resources", d: "Recruitment and team engagement initiatives" }
+    ]
+  },
+  es: {
+    titulo: "Marketing construido desde la raíz, en una empresa que empezaba de cero",
+    paras: [
+      "Entré en Fibrion Health Solutions cuando no existía función de marketing. No había plan, ni línea de comunicación, ni presencia digital. Había un producto y un mercado por abrir.",
+      "Construí el plan anual y pasé a ejecutarlo: identidad de comunicación, contenido para públicos distintos, publicidad online, gestión de los canales y lectura de resultados para corregir lo que no funcionaba.",
+      "La responsabilidad fue más allá del marketing. Asumí también Recursos Humanos y Eventos, lo que supuso reclutar, planificar y producir la presencia de la empresa en ferias del sector, y supervisar los stands in situ."
+    ],
+    marcos: [
+      { t: "Plan anual", d: "Definido, ejecutado y revisado según resultados" },
+      { t: "Ferias del sector", d: "Producción del stand y supervisión in situ, junto a marcas socias internacionales" },
+      { t: "Canales digitales", d: "Creados desde cero y mantenidos con consistencia visual y editorial" },
+      { t: "Recursos Humanos", d: "Reclutamiento e iniciativas de implicación del equipo" }
+    ]
+  }
+};
+
+/* ---------- Parte 08: como este site foi feito ---------- */
+const CODIGO = {
+  pt: [
+    { t: "Sem framework", d: "HTML, CSS e JavaScript escritos à mão. Nenhuma dependência de runtime." },
+    { t: "Fundo em WebGL", d: "Um fragment shader traça a geometria do logótipo por raio, com iluminação e movimento ligados ao scroll." },
+    { t: "Três idiomas", d: "Troca sem recarregar, com todas as chaves verificadas nas três línguas." },
+    { t: "Dois temas", d: "Claro e escuro em tokens, a seguir a preferência do sistema, com contraste verificado." },
+    { t: "Acessibilidade", d: "Respeita prefers-reduced-motion, com foco visível e aria-labels traduzidas." },
+    { t: "Publicação contínua", d: "GitHub Actions publica a cada push. Sem passos manuais." }
+  ],
+  en: [
+    { t: "No framework", d: "Hand-written HTML, CSS and JavaScript. No runtime dependencies." },
+    { t: "WebGL background", d: "A fragment shader ray-traces the logo geometry, with lighting and motion driven by scroll." },
+    { t: "Three languages", d: "Switches without a reload, with every key verified across all three." },
+    { t: "Two themes", d: "Light and dark as tokens, following the system preference, contrast checked." },
+    { t: "Accessibility", d: "Honours prefers-reduced-motion, with visible focus and translated aria-labels." },
+    { t: "Continuous deployment", d: "GitHub Actions publishes on every push. No manual steps." }
+  ],
+  es: [
+    { t: "Sin framework", d: "HTML, CSS y JavaScript escritos a mano. Ninguna dependencia de runtime." },
+    { t: "Fondo en WebGL", d: "Un fragment shader traza la geometría del logotipo por rayo, con iluminación y movimiento ligados al scroll." },
+    { t: "Tres idiomas", d: "Cambia sin recargar, con todas las claves verificadas en los tres." },
+    { t: "Dos temas", d: "Claro y oscuro en tokens, siguiendo la preferencia del sistema, con contraste verificado." },
+    { t: "Accesibilidad", d: "Respeta prefers-reduced-motion, con foco visible y aria-labels traducidas." },
+    { t: "Publicación continua", d: "GitHub Actions publica en cada push. Sin pasos manuales." }
+  ]
 };
 
 /* ---------- Parte 02: o argumento ---------- */
 const ARGUMENTO = {
   pt: {
-    titulo: "Marketing que percebe de padel, porque joga padel",
+    titulo: "Marketing B2B num setor técnico, construído a partir do zero",
     paras: [
-      "Trabalho em marketing há mais de três anos e jogo padel desde 2020. Não são duas coisas separadas no meu percurso: a minha tese de mestrado foi das primeiras em Portugal a cruzar marketing e padel.",
-      "Já criei conteúdos para a Padel Nuestro, o maior retalhista especializado em padel, sediado em Espanha. Estruturei de raiz a operação de marketing de uma empresa em fase de lançamento e, atualmente, estou a construir a presença digital de uma nova academia de padel.",
-      "Conheço este mercado dos dois lados. Do lado de quem comunica a modalidade e do lado de quem a pratica todas as semanas. É essa leitura do consumidor de padel que trago para uma equipa."
+      "Há três anos que lidero a função de marketing na Fibrion Health Solutions. Entrei quando ela não existia: construí o plano anual, a linha de comunicação, os canais digitais, as campanhas e a presença em feiras, e acumulei Recursos Humanos e Eventos.",
+      "Saúde é um setor regulado, com um comprador exigente e um ciclo de decisão longo. Aprendi a explicar valor técnico a quem decide por critérios técnicos, que é a mesma exigência de quem comunica para banca, seguros, indústria ou telecomunicações.",
+      "Sou do Porto e trabalho em português, inglês e espanhol. Escrevo código suficiente para falar de igual para igual com uma equipa de desenvolvimento, e este site é a prova: foi feito à mão, na identidade da Mozantech."
     ],
     bullets: [
-      "Conteúdo que percebe o jogo e não apenas o produto",
-      "Operação completa, da estratégia ao vídeo publicado",
-      "Trilingue: português nativo, inglês fluente, espanhol funcional"
+      "Plano anual de marketing, da definição à execução e à leitura de resultados",
+      "Conteúdo e campanhas para públicos técnicos, internos e externos",
+      "Eventos corporativos e feiras, da produção à supervisão no local"
     ]
   },
   en: {
-    titulo: "Marketing that understands padel, because it plays padel",
+    titulo: "B2B marketing in a technical sector, built from the ground up",
     paras: [
-      "I have worked in marketing for over three years and played padel since 2020. These are not two separate things in my career: my master's thesis was among the first in Portugal to cross marketing and padel.",
-      "I have created content for Padel Nuestro, the largest padel specialist retailer, based in Spain. I built the marketing operation of a company at launch stage from the ground up and I am currently building the digital presence of a new padel academy.",
-      "I know this market from both sides. From the side that communicates the sport and from the side that plays it every week. That reading of the padel consumer is what I bring to a team."
+      "For three years I have led the marketing function at Fibrion Health Solutions. I joined when it did not exist: I built the annual plan, the communication line, the digital channels, the campaigns and the trade show presence, and also took on HR and Events.",
+      "Health is a regulated sector, with a demanding buyer and a long decision cycle. I learned to explain technical value to people who decide on technical grounds, which is the same demand faced by anyone communicating for banking, insurance, manufacturing or telecommunications.",
+      "I am from Porto and I work in Portuguese, English and Spanish. I write enough code to talk as an equal with a development team, and this site is the proof: it was hand-built, in Mozantech's identity."
     ],
     bullets: [
-      "Content that understands the game and not only the product",
-      "A complete operation, from strategy to published video",
-      "Trilingual: native Portuguese, fluent English, working Spanish"
+      "An annual marketing plan, from definition through execution to reading the results",
+      "Content and campaigns for technical audiences, internal and external",
+      "Corporate events and trade shows, from production to on-site supervision"
     ]
   },
   es: {
-    titulo: "Marketing que entiende de pádel, porque juega al pádel",
+    titulo: "Marketing B2B en un sector técnico, construido desde cero",
     paras: [
-      "Trabajo en marketing desde hace más de tres años y juego al pádel desde 2020. No son dos cosas separadas en mi trayectoria: mi tesis de máster fue de las primeras en Portugal en cruzar marketing y pádel.",
-      "He creado contenidos para Padel Nuestro, el mayor retailer especializado en pádel, con sede en España. Estructuré desde cero la operación de marketing de una empresa en fase de lanzamiento y actualmente construyo la presencia digital de una nueva academia de pádel.",
-      "Conozco este mercado por los dos lados. Por el de quien comunica el deporte y por el de quien lo practica cada semana. Esa lectura del consumidor de pádel es la que aporto a un equipo."
+      "Desde hace tres años lidero la función de marketing en Fibrion Health Solutions. Entré cuando no existía: construí el plan anual, la línea de comunicación, los canales digitales, las campañas y la presencia en ferias, y asumí además Recursos Humanos y Eventos.",
+      "La salud es un sector regulado, con un comprador exigente y un ciclo de decisión largo. Aprendí a explicar valor técnico a quien decide por criterios técnicos, que es la misma exigencia de quien comunica para banca, seguros, industria o telecomunicaciones.",
+      "Soy de Oporto y trabajo en portugués, inglés y español. Escribo código suficiente para hablar de igual a igual con un equipo de desarrollo, y esta web es la prueba: está hecha a mano, en la identidad de Mozantech."
     ],
     bullets: [
-      "Contenido que entiende el juego y no solo el producto",
-      "Una operación completa, de la estrategia al vídeo publicado",
-      "Trilingüe: portugués nativo, inglés fluido, español funcional"
+      "Plan anual de marketing, de la definición a la ejecución y a la lectura de resultados",
+      "Contenido y campañas para públicos técnicos, internos y externos",
+      "Eventos corporativos y ferias, de la producción a la supervisión in situ"
     ]
   }
 };

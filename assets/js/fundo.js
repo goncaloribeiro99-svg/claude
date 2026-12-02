@@ -1,23 +1,24 @@
 /* =========================================================================
-   bola.js: camada de fundo com bolas de padel em WebGL.
+   fundo.js: camada de fundo em WebGL com sólidos angulares.
 
-   Porque não uma fotografia: uma imagem plana rodada lê-se como um
-   autocolante a girar. Aqui a esfera é traçada por raio no fragment shader,
-   por isso a textura de feltro e a costura estão mesmo coladas à superfície
-   e rodam de forma correta. As bolas aproximam-se da câmara ao longo do
-   scroll e, a cada mudança de secção, levam um impulso que lhes muda a
-   trajetória e acelera a rotação.
+   A geometria vem do logótipo da Mozantech, que é feito de triângulos. Cada
+   sólido é um octaedro traçado por marcha de raio no fragment shader, com a
+   cor dada pelo gradiente da marca (#E44124 a #713387) mapeado na normal em
+   espaço do objeto, por isso o gradiente roda com a forma.
+
+   Os sólidos aproximam-se da câmara ao longo do scroll e, a cada mudança de
+   secção, levam um impulso que lhes muda a trajetória e acelera a rotação.
    ========================================================================= */
-window.Bola = (function(){
+window.Fundo = (function(){
   "use strict";
 
   var N = 3;                       // bolas em cena
   var cv, gl, prog, u = {}, bolas = [], raf = 0;
   var scrollAnt = 0, empurro = 0, activo = false, RM = false;
   var qual = 0.9, amostras = 0, somaDt = 0, nivel = 0;   // auto-regulação
-  var FELT_ESCURO = [0.94,1.00,0.28];
-  var FELT_CLARO  = [0.70,0.78,0.13];   // mais fundo, para ler sobre o papel
-  var tema = { felt:FELT_ESCURO, seam:[0.99,1.00,0.97], opac:0.72 };
+  var G_ESCURO = { g1:[0.89,0.25,0.14], g2:[0.78,0.20,0.24], g3:[0.64,0.16,0.41], g4:[0.44,0.20,0.53] };
+  var G_CLARO  = { g1:[0.78,0.21,0.11], g2:[0.68,0.17,0.21], g3:[0.56,0.14,0.36], g4:[0.38,0.17,0.46] };
+  var tema = { g:G_ESCURO, opac:0.55 };
 
   var VS = [
     "attribute vec2 p;",
@@ -31,38 +32,17 @@ window.Bola = (function(){
     "uniform float uRad[3];",
     "uniform float uFade[3];",
     "uniform mat3  uRot0; uniform mat3 uRot1; uniform mat3 uRot2;",
-    "uniform vec3  uFelt;",
-    "uniform vec3  uSeam;",
+    "uniform vec3  uG1; uniform vec3 uG2; uniform vec3 uG3; uniform vec3 uG4;",
     "uniform float uOpac;",
 
-    "float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453123); }",
-    "float ruido(vec3 p){",
-    "  vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);",
-    "  float a=mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x), mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x), f.y);",
-    "  float b=mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x), mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x), f.y);",
-    "  return mix(a,b,f.z);",
-    "}",
-    "float fbm(vec3 p){ return 0.56*ruido(p)+0.28*ruido(p*2.13)+0.16*ruido(p*4.31); }",
+    /* octaedro: a forma angular mais simples que lê como cristal */
+    "float sdOcta(vec3 p, float s){ p=abs(p); return (p.x+p.y+p.z-s)*0.5773502692; }",
 
-    /* Curva da costura de uma bola de ténis sobre a esfera unitária:
-       x=(3cos t+cos3t)/4, y=(3sin t-sin3t)/4, z=(raiz(3)/2)sin2t  */
-    "vec3 costura(float t){",
-    "  return vec3((3.0*cos(t)+cos(3.0*t))*0.25, (3.0*sin(t)-sin(3.0*t))*0.25, 0.8660254*sin(2.0*t));",
-    "}",
-    /* distância angular à costura: varrimento grosso e depois afinação local */
-    "float distCostura(vec3 n){",
-    "  float melhor=-2.0, tm=0.0;",
-    "  for(int k=0;k<24;k++){",
-    "    float t=float(k)*0.2617993;",
-    "    float d=dot(n, costura(t));",
-    "    if(d>melhor){ melhor=d; tm=t; }",
-    "  }",
-    "  for(int k=0;k<8;k++){",
-    "    float t=tm+(float(k)-3.5)*0.0654498;",
-    "    float d=dot(n, costura(t));",
-    "    melhor=max(melhor,d);",
-    "  }",
-    "  return acos(clamp(melhor,-1.0,1.0));",
+    "vec3 gradiente(float k){",
+    "  k=clamp(k,0.0,1.0);",
+    "  if(k<0.3333) return mix(uG1,uG2,k/0.3333);",
+    "  if(k<0.6666) return mix(uG2,uG3,(k-0.3333)/0.3333);",
+    "  return mix(uG3,uG4,(k-0.6666)/0.3334);",
     "}",
 
     "void main(){",
@@ -73,41 +53,44 @@ window.Bola = (function(){
     "  for(int i=0;i<3;i++){",
     "    vec3 C=uPos[i]; float R=uRad[i]; float fade=uFade[i];",
     "    if(fade<=0.002) continue;",
-    "    float b=dot(rd,C); float c=dot(C,C)-R*R;",
+    /* esfera envolvente: descarta a maioria dos pixeis antes de marchar */
+    "    float b=dot(rd,C); float c=dot(C,C)-R*R*1.9;",
     "    float disc=b*b-c;",
     "    if(disc<0.0) continue;",
-    "    float t=b-sqrt(disc);",
-    "    if(t<=0.0) continue;",
-    "    vec3 pos=rd*t;",
-    "    vec3 n=normalize(pos-C);",
 
     "    mat3 Rm = i==0 ? uRot0 : (i==1 ? uRot1 : uRot2);",
-    "    vec3 no = Rm*n;",                       /* direção em espaço do objeto */
+    "    float t=max(0.0,b-sqrt(disc)); bool bateu=false;",
+    "    for(int k=0;k<48;k++){",
+    "      vec3 pos=rd*t;",
+    "      float d=sdOcta(Rm*(pos-C), R);",
+    "      if(d<0.0015*t){ bateu=true; break; }",
+    "      t+=d;",
+    "      if(t>b+sqrt(disc)) break;",
+    "    }",
+    "    if(!bateu) continue;",
 
-    "    float f=fbm(no*11.0);",
-    "    vec3 base=mix(uFelt*0.80, uFelt*1.14, f);",
-    "    vec3 nb=normalize(n+(fbm(no*34.0)-0.5)*0.075);",
+    "    vec3 pos=rd*t;",
+    "    vec2 e=vec2(0.0012,0.0);",
+    "    vec3 po=Rm*(pos-C);",
+    "    vec3 n=normalize(vec3(",
+    "      sdOcta(po+e.xyy,R)-sdOcta(po-e.xyy,R),",
+    "      sdOcta(po+e.yxy,R)-sdOcta(po-e.yxy,R),",
+    "      sdOcta(po+e.yyx,R)-sdOcta(po-e.yyx,R)));",
+    "    vec3 nm=normalize(n*Rm);",
 
-    "    float ang=distCostura(no);",
-    "    float w=0.088;",
-    "    float sm=1.0-smoothstep(w*0.72,w,ang);",
-    "    float sulco=(1.0-smoothstep(w,w*2.0,ang))*(1.0-sm);",
-    "    vec3 col=mix(base,uSeam,sm*0.93);",
-    "    col*=1.0-0.28*sulco;",
+    /* o gradiente vive em espaço do objeto, por isso roda com o sólido */
+    "    vec3 col=gradiente(n.y*0.5+0.5);",
 
     "    vec3 V=-rd;",
-    "    vec3 L1=normalize(vec3(-0.52,0.64,0.56));",
-    "    vec3 L2=normalize(vec3(0.72,-0.18,0.30));",
-    "    float dif=max(dot(nb,L1),0.0);",
-    "    float fil=max(dot(nb,L2),0.0);",
-    "    float esp=pow(max(dot(nb,normalize(L1+V)),0.0),26.0);",
-    "    float rim=pow(1.0-max(dot(nb,V),0.0),3.2);",
-    "    vec3 lit=col*(0.34+0.92*dif+0.26*fil)+vec3(1.0)*esp*0.45+uFelt*rim*0.60;",
+    "    vec3 L1=normalize(vec3(-0.45,0.70,0.55));",
+    "    vec3 L2=normalize(vec3(0.75,-0.15,0.35));",
+    "    float dif=max(dot(nm,L1),0.0);",
+    "    float fil=max(dot(nm,L2),0.0);",
+    "    float esp=pow(max(dot(nm,normalize(L1+V)),0.0),34.0);",
+    "    float rim=pow(1.0-max(dot(nm,V),0.0),2.6);",
+    "    vec3 lit=col*(0.42+0.70*dif+0.22*fil)+vec3(1.0)*esp*0.55+col*rim*0.70;",
 
-    /* silhueta difusa: o feltro não corta a direito */
-    "    float borda=1.0-abs(dot(n,V));",
-    "    float a=1.0-smoothstep(0.83,1.0,borda-(fbm(no*58.0)-0.5)*0.13);",
-    "    a*=fade;",
+    "    float a=fade;",
     "    acum.rgb=mix(acum.rgb,lit,a*(1.0-acum.a));",
     "    acum.a=acum.a+a*(1.0-acum.a);",
     "  }",
@@ -163,9 +146,9 @@ window.Bola = (function(){
 
   function lerTema(){
     var cs = getComputedStyle(document.documentElement);
-    var escuro = (cs.getPropertyValue("--ground").trim().toLowerCase().indexOf("#1") === 0);
-    tema.felt = escuro ? FELT_ESCURO : FELT_CLARO;
-    tema.opac = escuro ? 0.72 : 0.86;
+    var escuro = (cs.getPropertyValue("--ground").trim().toLowerCase().indexOf("#0b") === 0);
+    tema.g = escuro ? G_ESCURO : G_CLARO;
+    tema.opac = escuro ? 0.55 : 0.42;
   }
 
   function passo(dt){
@@ -189,8 +172,8 @@ window.Bola = (function(){
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(prog);
     gl.uniform2f(u.uRes, cv.width, cv.height);
-    gl.uniform3fv(u.uFelt, tema.felt);
-    gl.uniform3fv(u.uSeam, tema.seam);
+    gl.uniform3fv(u.uG1, tema.g.g1); gl.uniform3fv(u.uG2, tema.g.g2);
+    gl.uniform3fv(u.uG3, tema.g.g3); gl.uniform3fv(u.uG4, tema.g.g4);
     gl.uniform1f(u.uOpac, tema.opac);
     for(var i=0;i<N;i++){
       var b = bolas[i];
@@ -257,8 +240,8 @@ window.Bola = (function(){
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
       u.uRes=gl.getUniformLocation(prog,"uRes");
-      u.uFelt=gl.getUniformLocation(prog,"uFelt");
-      u.uSeam=gl.getUniformLocation(prog,"uSeam");
+      u.uG1=gl.getUniformLocation(prog,"uG1"); u.uG2=gl.getUniformLocation(prog,"uG2");
+      u.uG3=gl.getUniformLocation(prog,"uG3"); u.uG4=gl.getUniformLocation(prog,"uG4");
       u.uOpac=gl.getUniformLocation(prog,"uOpac");
       u.pos=[]; u.rad=[]; u.fade=[]; u.rot=[];
       for(var i=0;i<N;i++){

@@ -37,6 +37,27 @@ var esc = function(s){
   });
 };
 
+/* Imagem com degradacao: o texto do placeholder viaja em data-ph e o handler
+   liga-se em JS, porque um onerror inline parte-se com apostrofos. */
+function foto(src, alt, phHtml){
+  if(!src) return '<div class="ph-img">' + phHtml + '</div>';
+  return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" data-ph="' + esc(phHtml) + '">';
+}
+
+function ligarFallbackImagens(){
+  $$("img[data-ph]").forEach(function(img){
+    var falhou = function(){
+      if(!img.parentNode) return;
+      var d = document.createElement("div");
+      d.className = "ph-img";
+      d.innerHTML = img.dataset.ph;
+      img.replaceWith(d);
+    };
+    img.addEventListener("error", falhou, { once:true });
+    if(img.complete && img.naturalWidth === 0) falhou();
+  });
+}
+
 /* ---------- idioma ---------- */
 function idiomaInicial(){
   var q = (params.get("lang")||"").toLowerCase();
@@ -49,7 +70,7 @@ var lang = idiomaInicial();
 /* =========================================================================
    RENDER
    ========================================================================= */
-var PLATES = ["capa","ficha","argumento","percurso","padel","competencias","prova","ferramentas","fora","contacto"];
+var PLATES = ["capa","ficha","argumento","percurso","fibrion","competencias","ferramentas","prova","codigo","fora","contacto"];
 
 function num(i){ return (i<10?"0":"") + i; }
 
@@ -154,32 +175,28 @@ function render(){
     + '</div>'
   + '</div></section>');
 
-  /* ---- 04 padel ---- */
-  var tese = PROFILE.teseTitulo ? ('<div class="tese">'
-      + '<div class="tese__k">' + esc(t.padel_tese_kicker) + '</div>'
-      + '<p class="tese__t">“' + esc(PROFILE.teseTitulo) + '”</p>'
-      + '<div class="tese__b">'
-        + (PROFILE.teseUrl ? '<a class="btn" href="' + esc(PROFILE.teseUrl) + '" target="_blank" rel="noopener">' + esc(t.padel_tese) + '</a>' : "")
-        + (PROFILE.tesePdf ? '<a class="btn" href="' + esc(PROFILE.tesePdf) + '" target="_blank" rel="noopener">' + esc(t.padel_tese_pdf) + '</a>' : "")
-      + '</div></div>') : "";
-
+  /* ---- 04 a Fibrion em destaque ---- */
+  var fib = FIBRION[lang];
   H.push('<section class="plate" id="p4"><div class="shell">'
-    + cabeca(4, "padel", t.sec_padel)
-    + '<div class="split"><div>'
-      + '<div class="body" style="max-width:60ch">'
-        + '<p class="rv">' + esc(t.padel_p1) + '</p>'
-        + '<p class="rv" data-d="1">' + esc(t.padel_p2) + '</p>'
-        + '<p class="rv" data-d="2">' + esc(t.padel_p3b) + '</p>'
+    + cabeca(4, "fibrion", t.sec_fibrion_h2, t.sec_fibrion_sub)
+    + '<h3 class="claim rv">' + esc(fib.titulo) + '</h3>'
+    + '<div class="split">'
+      + '<div class="body" style="max-width:58ch">'
+      + fib.paras.map(function(x, i){
+          return '<p class="rv"' + (i ? ' data-d="' + i + '"' : '') + '>' + esc(x) + '</p>';
+        }).join("")
       + '</div>'
-      + tese
-      + '<div class="body" style="max-width:60ch"><p class="rv">' + esc(t.padel_dados) + '</p>'
-      + '<p class="rv" data-d="1">' + esc(t.padel_p3) + '</p></div>'
-      + '<div class="chips"><span class="chip">' + esc(t.padel_badge_1) + '</span>'
-      + '<span class="chip">' + esc(t.padel_badge_2) + '</span>'
-      + '<span class="chip">' + esc(t.padel_badge_3) + '</span></div>'
+      + '<div class="gal">'
+        + '<figure class="tall">' + foto(PROFILE.fotoStand3, esc(t.sec_fibrion_h2), t.fibrion_foto_ph) + '</figure>'
+        + '<figure>' + foto(PROFILE.fotoStand, esc(t.sec_fibrion_h2), t.fibrion_foto_ph) + '</figure>'
+        + '<figure>' + foto(PROFILE.fotoStand2, esc(t.sec_fibrion_h2), t.fibrion_foto_ph) + '</figure>'
+      + '</div>'
     + '</div>'
-    + '<div class="shot rv" data-d="1"><img src="' + esc(PROFILE.fotoPadel) + '" alt="' + esc(t.sec_padel) + '" data-par="0.06"></div>'
-    + '</div>'
+    + '<ul class="keys">'
+    + fib.marcos.map(function(m, i){
+        return '<li class="rv" data-d="' + Math.min(i, 3) + '"><b>' + esc(m.t) + '</b><span>' + esc(m.d) + '</span></li>';
+      }).join("")
+    + '</ul>'
   + '</div></section>');
 
   /* ---- 05 plano (chapa fixada) ---- */
@@ -208,32 +225,61 @@ function render(){
     + '</div>'
   + '</div></div></section>');
 
-  /* ---- 06 prova ---- */
+  /* ---- 06 ferramentas, agrupadas como a função as pede ---- */
   H.push('<section class="plate" id="p6"><div class="shell">'
-    + cabeca(6, "prova", t.sec_prova, t.sec_prova_sub)
+    + cabeca(6, "ferramentas", t.sec_tools, t.sec_tools_sub)
+    + '<div class="ferr">'
+    + FERRAMENTAS[lang].map(function(g, i){
+        return '<div class="ferr__g rv" data-d="' + Math.min(i, 3) + '">'
+          + '<div class="ferr__t">' + esc(g.g) + '</div>'
+          + '<div class="tools">'
+          + g.i.map(function(f){ return '<span class="tool">' + esc(f) + '</span>'; }).join("")
+          + '</div></div>';
+      }).join("")
+    + '</div>'
+  + '</div></section>');
+
+  /* ---- 07 portefólio ---- */
+  H.push('<section class="plate" id="p7"><div class="shell">'
+    + cabeca(7, "prova", t.sec_prova, t.sec_prova_sub)
     + '<div class="proof">'
-    + PROVA.map(function(x,i){
+    + PROVA.map(function(x, i){
         var dentro = '<div class="pcard__k">' + esc(x.kpi[lang]) + '</div><p>' + esc(t[x.chave]) + '</p>'
                    + (x.link ? '<span class="pcard__go">' + esc(t.prova_ver) + ' →</span>' : "");
-        var attrs = 'class="pcard rv" data-d="' + i + '" data-tilt';
+        var attrs = 'class="pcard rv" data-d="' + Math.min(i, 3) + '" data-tilt';
         return x.link ? '<a ' + attrs + ' href="' + x.link + '" target="_blank" rel="noopener">' + dentro + '</a>'
                       : '<div ' + attrs + '>' + dentro + '</div>';
       }).join("")
     + '</div>'
   + '</div></section>');
 
-  /* ---- 07 ferramentas ---- */
-  H.push('<section class="plate" id="p7"><div class="shell">'
-    + cabeca(7, "ferramentas", t.sec_tools)
-    + '<div class="tools rv">' + FERRAMENTAS[lang].map(function(f){ return '<span class="tool">' + esc(f) + '</span>'; }).join("") + '</div>'
+  /* ---- 08 como este site foi feito ---- */
+  H.push('<section class="plate" id="p8"><div class="shell">'
+    + cabeca(8, "codigo", t.sec_codigo_h2, t.sec_codigo_sub)
+    + '<div class="proof">'
+    + CODIGO[lang].map(function(c, i){
+        return '<div class="pcard rv" data-d="' + Math.min(i, 3) + '" data-tilt>'
+          + '<div class="pcard__t">' + esc(c.t) + '</div><p>' + esc(c.d) + '</p></div>';
+      }).join("")
+    + '</div>'
+    + '<div class="rv" style="margin-top:30px"><a class="btn" href="' + PROFILE.repo
+      + '" target="_blank" rel="noopener">' + esc(t.codigo_cta) + '</a></div>'
   + '</div></section>');
 
-  /* ---- 08 fora do campo ---- */
-  H.push('<section class="plate" id="p8"><div class="shell">'
-    + cabeca(8, "fora", t.sec_off_h2)
+  /* ---- 09 fora do trabalho ---- */
+  var tese = PROFILE.teseTitulo ? ('<div class="tese">'
+      + '<div class="tese__k">' + esc(t.tese_kicker) + '</div>'
+      + '<p class="tese__t">“' + esc(PROFILE.teseTitulo) + '”</p>'
+      + '<div class="tese__b">'
+        + (PROFILE.teseUrl ? '<a class="btn" href="' + esc(PROFILE.teseUrl) + '" target="_blank" rel="noopener">' + esc(t.tese_link) + '</a>' : "")
+        + (PROFILE.tesePdf ? '<a class="btn" href="' + esc(PROFILE.tesePdf) + '" target="_blank" rel="noopener">' + esc(t.tese_pdf) + '</a>' : "")
+      + '</div></div>') : "";
+
+  H.push('<section class="plate" id="p9"><div class="shell">'
+    + cabeca(9, "fora", t.sec_off_h2)
     + '<div class="split">'
       + '<div class="gal">'
-      + GALERIA.map(function(g,i){
+      + GALERIA.map(function(g, i){
           return '<figure' + (i === 0 ? ' class="tall"' : '') + '>'
             + '<img src="' + esc(g.src) + '" alt="' + esc(t[g.chave]) + '" data-par="0.05">'
             + '<figcaption>' + esc(t[g.chave]) + '</figcaption></figure>';
@@ -241,15 +287,16 @@ function render(){
       + '</div>'
       + '<div class="body" style="max-width:52ch">'
         + '<p class="rv">' + esc(t.off_p1) + '</p>'
+        + tese
         + '<p class="rv" data-d="1">' + esc(t.off_p2) + '</p>'
         + '<p class="rv" data-d="2">' + esc(t.off_p3) + '</p>'
       + '</div>'
     + '</div>'
   + '</div></section>');
 
-  /* ---- 09 contacto ---- */
-  H.push('<section class="plate end" id="p9"><div class="shell">'
-    + cabeca(9, "contacto", t.sec_contacto, t.contacto_p)
+  /* ---- 10 contacto ---- */
+  H.push('<section class="plate end" id="p10"><div class="shell">'
+    + cabeca(10, "contacto", t.sec_contacto, t.contacto_p)
     + '<a class="mail" href="' + mailto + '">' + esc(PROFILE.email) + '</a>'
     + '<div class="ends">'
       + '<a class="btn btn--solid" href="https://wa.me/' + PROFILE.telefoneRaw + '" target="_blank" rel="noopener">' + esc(t.contacto_wpp) + ' · ' + esc(PROFILE.telefone) + '</a>'
@@ -275,6 +322,8 @@ var loopOn = false;
 function motor(){
   ios.forEach(function(o){ o.disconnect(); });
   ios = [];
+
+  ligarFallbackImagens();
 
   /* --- entrada das chapas.
      O recorte da galeria vive nos filhos: um alvo totalmente recortado tem
@@ -503,9 +552,9 @@ function frame(now){
     refs.rails[i].setAttribute("aria-current", i === cur ? "true" : "false");
   if(cur !== refs.secAnt){
     refs.secAnt = cur;
-    if(window.Bola) Bola.kick();
+    if(window.Fundo) Fundo.kick();
   }
-  if(window.Bola) Bola.scroll(sy);
+  if(window.Fundo) Fundo.scroll(sy);
 
   if(refs.rule){
     var tl = refs.rule.parentNode.getBoundingClientRect();
@@ -608,7 +657,7 @@ function ligarDescarga(){
 document.addEventListener("DOMContentLoaded", function(){
   ligarDescarga();
   cursor();
-  if(window.Bola) Bola.init();
+  if(window.Fundo) Fundo.init();
   $("#langs").addEventListener("click", function(e){
     var b = e.target.closest("button[data-lang]");
     if(b) trocarIdioma(b.dataset.lang);
