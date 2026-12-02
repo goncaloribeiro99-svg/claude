@@ -197,7 +197,8 @@ const FIBRION = {
 /* ---------- Parte 08: como este site foi feito ---------- */
 const CODIGO = {
   pt: [
-    { t: "Sem framework", d: "HTML, CSS e JavaScript escritos à mão. Nenhuma dependência de runtime." },
+    { t: "Dirigido por mim", d: "Construído com o Claude, decisão a decisão: estrutura, conteúdo, identidade e cada correção." },
+    { t: "Sem framework", d: "HTML, CSS e JavaScript. Nenhuma dependência de runtime." },
     { t: "Fundo em WebGL", d: "Um fragment shader traça a geometria do logótipo por raio, com iluminação e movimento ligados ao scroll." },
     { t: "Três idiomas", d: "Troca sem recarregar, com todas as chaves verificadas nas três línguas." },
     { t: "Dois temas", d: "Claro e escuro em tokens, a seguir a preferência do sistema, com contraste verificado." },
@@ -205,7 +206,8 @@ const CODIGO = {
     { t: "Publicação contínua", d: "GitHub Actions publica a cada push. Sem passos manuais." }
   ],
   en: [
-    { t: "No framework", d: "Hand-written HTML, CSS and JavaScript. No runtime dependencies." },
+    { t: "Directed by me", d: "Built with Claude, decision by decision: structure, content, identity and every fix." },
+    { t: "No framework", d: "HTML, CSS and JavaScript. No runtime dependencies." },
     { t: "WebGL background", d: "A fragment shader ray-traces the logo geometry, with lighting and motion driven by scroll." },
     { t: "Three languages", d: "Switches without a reload, with every key verified across all three." },
     { t: "Two themes", d: "Light and dark as tokens, following the system preference, contrast checked." },
@@ -213,7 +215,8 @@ const CODIGO = {
     { t: "Continuous deployment", d: "GitHub Actions publishes on every push. No manual steps." }
   ],
   es: [
-    { t: "Sin framework", d: "HTML, CSS y JavaScript escritos a mano. Ninguna dependencia de runtime." },
+    { t: "Dirigido por mí", d: "Construida con Claude, decisión a decisión: estructura, contenido, identidad y cada corrección." },
+    { t: "Sin framework", d: "HTML, CSS y JavaScript. Ninguna dependencia de runtime." },
     { t: "Fondo en WebGL", d: "Un fragment shader traza la geometría del logotipo por rayo, con iluminación y movimiento ligados al scroll." },
     { t: "Tres idiomas", d: "Cambia sin recargar, con todas las claves verificadas en los tres." },
     { t: "Dos temas", d: "Claro y oscuro en tokens, siguiendo la preferencia del sistema, con contraste verificado." },
@@ -229,7 +232,7 @@ const ARGUMENTO = {
     paras: [
       "Há três anos que lidero a função de marketing na Fibrion Health Solutions. Entrei quando ela não existia: construí o plano anual, a linha de comunicação, os canais digitais, as campanhas e a presença em feiras, e acumulei Recursos Humanos e Eventos.",
       "Saúde é um setor regulado, com um comprador exigente e um ciclo de decisão longo. Aprendi a explicar valor técnico a quem decide por critérios técnicos, que é a mesma exigência de quem comunica para banca, seguros, indústria ou telecomunicações.",
-      "Sou do Porto e trabalho em português, inglês e espanhol. Escrevo código suficiente para falar de igual para igual com uma equipa de desenvolvimento, e este site é a prova: foi feito à mão, na identidade da Mozantech."
+      "Sou do Porto e trabalho em português, inglês e espanhol. Leio e escrevo código o suficiente para falar com uma equipa de desenvolvimento sem intermediários, e este site é a prova: construí-o com o Claude, na identidade da Mozantech."
     ],
     bullets: [
       "Plano anual de marketing, da definição à execução e à leitura de resultados",
@@ -242,7 +245,7 @@ const ARGUMENTO = {
     paras: [
       "For three years I have led the marketing function at Fibrion Health Solutions. I joined when it did not exist: I built the annual plan, the communication line, the digital channels, the campaigns and the trade show presence, and also took on HR and Events.",
       "Health is a regulated sector, with a demanding buyer and a long decision cycle. I learned to explain technical value to people who decide on technical grounds, which is the same demand faced by anyone communicating for banking, insurance, manufacturing or telecommunications.",
-      "I am from Porto and I work in Portuguese, English and Spanish. I write enough code to talk as an equal with a development team, and this site is the proof: it was hand-built, in Mozantech's identity."
+      "I am from Porto and I work in Portuguese, English and Spanish. I read and write enough code to talk to a development team without an interpreter, and this site is the proof: I built it with Claude, in Mozantech's identity."
     ],
     bullets: [
       "An annual marketing plan, from definition through execution to reading the results",
@@ -255,7 +258,7 @@ const ARGUMENTO = {
     paras: [
       "Desde hace tres años lidero la función de marketing en Fibrion Health Solutions. Entré cuando no existía: construí el plan anual, la línea de comunicación, los canales digitales, las campañas y la presencia en ferias, y asumí además Recursos Humanos y Eventos.",
       "La salud es un sector regulado, con un comprador exigente y un ciclo de decisión largo. Aprendí a explicar valor técnico a quien decide por criterios técnicos, que es la misma exigencia de quien comunica para banca, seguros, industria o telecomunicaciones.",
-      "Soy de Oporto y trabajo en portugués, inglés y español. Escribo código suficiente para hablar de igual a igual con un equipo de desarrollo, y esta web es la prueba: está hecha a mano, en la identidad de Mozantech."
+      "Soy de Oporto y trabajo en portugués, inglés y español. Leo y escribo código suficiente para hablar con un equipo de desarrollo sin intermediarios, y esta web es la prueba: la construí con Claude, en la identidad de Mozantech."
     ],
     bullets: [
       "Plan anual de marketing, de la definición a la ejecución y a la lectura de resultados",
