@@ -152,8 +152,10 @@ function render(){
     + cabeca(1, "ficha", t.sec_ficha, t.sec_ficha_sub)
     + '<div class="figs">'
     + STATS.map(function(s){
+        var fim = (s.raw ? String(s.valor) : s.valor.toLocaleString(LOCALE[lang])) + s.sufixo;
         return '<div class="fig"><div class="fig__n" data-to="' + s.valor + '" data-suf="' + s.sufixo
-             + '" data-raw="' + (s.raw?1:0) + '">0</div><div class="fig__l">' + esc(t[s.chave]) + '</div></div>';
+             + '" data-raw="' + (s.raw?1:0) + '" data-fim="' + esc(fim) + '">0</div>'
+             + '<div class="fig__l">' + esc(t[s.chave]) + '</div></div>';
       }).join("")
     + '</div>'
     + '<div class="dim"><span>' + esc(t.hero_meta_local) + '</span><i class="dim__l"></i><span>' + esc(t.hero_meta_desloc) + '</span></div>'
@@ -338,6 +340,46 @@ var ios = [];      // observadores do render actual
 var refs = {};     // referências recalculadas a cada render
 var loopOn = false;
 
+/* --- os numeros da ficha nunca saem da sua celula ---
+   O contador conta ate ao valor final, e e esse o estado mais largo. Medir
+   o texto que la esta no inicio nao serve de nada: diz "0". Por isso
+   escreve-se o valor final, mede-se com a fonte verdadeira e reduz-se o
+   corpo da letra na proporcao exata do que falta, antes de devolver o texto
+   ao contador. Corre outra vez quando as fontes acabam de carregar, porque
+   ate la as medidas sao as da fonte de recurso, e a cada redimensionamento. */
+function ajustarFichas(){
+  var alvo = $$(".fig__n");
+  if(!alvo.length) return;
+
+  var m = alvo.map(function(el){
+    var antes = el.textContent;
+    el.style.fontSize = "";
+    el.textContent = el.dataset.fim || antes;
+    return { el: el, antes: antes };
+  });
+
+  /* O corpo e o mesmo para todos: o maior que serve ao valor mais exigente.
+     Tamanhos diferentes lado a lado leem-se como um erro, e as legendas
+     deixariam de alinhar por baixo de numeros de alturas diferentes. */
+  var comum = Infinity;
+  m.forEach(function(x){
+    var cabe = x.el.clientWidth;
+    if(!cabe) return;
+    var r = document.createRange();
+    r.selectNodeContents(x.el);
+    var larg = r.getBoundingClientRect().width;
+    var base = parseFloat(getComputedStyle(x.el).fontSize);
+    /* menos 1% de folga, para a largura arredondada nunca empatar com a borda */
+    var pode = larg > cabe ? base * (cabe / larg) * 0.99 : base;
+    if(pode < comum) comum = pode;
+  });
+
+  m.forEach(function(x){
+    if(comum !== Infinity) x.el.style.fontSize = (Math.floor(comum * 100) / 100) + "px";
+    x.el.textContent = x.antes;
+  });
+}
+
 function motor(){
   ios.forEach(function(o){ o.disconnect(); });
   ios = [];
@@ -372,6 +414,7 @@ function motor(){
   }
 
   /* --- contadores --- */
+  ajustarFichas();
   var ioN = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting) return;
@@ -682,6 +725,12 @@ document.addEventListener("DOMContentLoaded", function(){
     if(b) trocarIdioma(b.dataset.lang);
   });
   window.addEventListener("resize", construir);
+  var tFichas;
+  window.addEventListener("resize", function(){
+    clearTimeout(tFichas);
+    tFichas = setTimeout(ajustarFichas, 120);
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarFichas);
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){
     setTimeout(cores, 60);
   });
