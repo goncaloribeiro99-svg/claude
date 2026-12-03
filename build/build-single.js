@@ -1,7 +1,6 @@
 /* =========================================================================
    build-single.js — junta o site num único ficheiro HTML autónomo.
-   CSS e JS embebidos, imagens convertidas em data URI, e um seletor de
-   empresa para percorrer as quatro versões sem trocar de link.
+   CSS e JS embebidos e todas as imagens convertidas em data URI.
 
    Uso:  node build/build-single.js            -> dist/preview.html
    Requer o Playwright (usado só para redimensionar/recodificar as imagens).
@@ -13,22 +12,43 @@ const { chromium } = require("/opt/node22/lib/node_modules/playwright");
 const ROOT = path.join(__dirname, "..");
 const R = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
-/* imagens: caminho no site -> [largura máxima, qualidade] */
-const IMGS = {
+/* Afinacao por imagem: caminho no site -> [largura máxima, qualidade].
+   Serve so para as que merecem tratamento diferente. Tudo o resto leva o
+   valor por omissao. */
+const AFINA = {
   "assets/img/perfil.jpg":         [620, 0.82],
   "assets/img/cursor.jpg":         [160, 0.85],
   "assets/img/padel.jpg":          [620, 0.80],
+  "assets/img/fibrion-logo.jpg":   [620, 0.78],
   "assets/img/rockin-founder.jpg": [540, 0.72],
-  "assets/img/rockin-estadio.jpg": [900, 0.70],
-  "assets/img/rockin-noite.jpg":   [900, 0.70],
 };
+const OMISSAO = [900, 0.72];
+
+/* A lista das imagens a embeber sai do próprio data.js, não de uma lista
+   escrita à mão. Quando se acrescenta uma fotografia ao site, ela entra
+   aqui sozinha. Antes não entrava, e as fotos do stand da Fibrion viajaram
+   semanas como caminho relativo que no ficheiro único não resolvia. */
+function imagensReferidas(dataJs){
+  const achadas = new Set();
+  // só caminhos em posição de valor, entre aspas: ignora comentários soltos
+  const re = /:\s*"(assets\/img\/[^"]+)"/g;
+  let m;
+  while((m = re.exec(dataJs)) !== null) achadas.add(m[1]);
+  return [...achadas].filter(rel => {
+    if(fs.existsSync(path.join(ROOT, rel))) return true;
+    console.warn("  aviso: " + rel + " é referido no data.js mas não existe no disco");
+    return false;
+  });
+}
 
 (async () => {
   const b = await chromium.launch();
   const page = await b.newPage();
 
+  const alvos = imagensReferidas(R("assets/js/data.js"));
   const uris = {};
-  for (const [rel, [maxW, q]] of Object.entries(IMGS)) {
+  for (const rel of alvos) {
+    const [maxW, q] = AFINA[rel] || OMISSAO;
     const src = "data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, rel)).toString("base64");
     uris[rel] = await page.evaluate(async ([u, maxW, q]) => {
       const img = await new Promise((res, rej) => {
@@ -47,6 +67,14 @@ const IMGS = {
 
   let data = R("assets/js/data.js");
   for (const [rel, uri] of Object.entries(uris)) data = data.split('"' + rel + '"').join(JSON.stringify(uri));
+
+  /* Rede de seguranca: se sobrar algum caminho em posicao de valor, o
+     ficheiro unico iria mostrar um placeholder em vez da fotografia. Mais
+     vale falhar aqui do que descobrir isso numa candidatura enviada. */
+  const sobrou = [...data.matchAll(/:\s*"(assets\/img\/[^"]+)"/g)].map(m => m[1]);
+  if (sobrou.length) {
+    throw new Error("imagens por embeber no ficheiro único: " + sobrou.join(", "));
+  }
   // o PDF da tese não viaja no ficheiro único; fica só o link do RCAAP
   data = data.replace(/tesePdf:\s*"[^"]*"/, "tesePdf: null");
 
@@ -88,5 +116,6 @@ const IMGS = {
 
   fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "dist/preview.html"), out);
-  console.log("dist/preview.html", Math.round(out.length / 1024) + "KB");
+  console.log("dist/preview.html", Math.round(out.length / 1024) + "KB"
+    + "  (" + alvos.length + " imagens embebidas)");
 })();
